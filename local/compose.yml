@@ -1,0 +1,39 @@
+
+name: devlab-center
+
+services:
+
+  server:
+    container_name: server
+    restart: "no"
+    build:
+      context: ../../
+      dockerfile: devlab-center-docker/local/server/Dockerfile
+    volumes:
+      - ../../devlab-center-server:/app
+      - /app/node_modules
+    ports:
+      - "5000:5000"
+
+  website:
+    container_name: website
+    restart: "no"
+    build:
+      context: ../../
+      dockerfile: devlab-center-docker/local/website/Dockerfile
+    volumes:
+      - ../../devlab-center-website:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - server
+
+  dozzle:
+    container_name: dozzle
+    restart: "no"
+    image: amir20/dozzle:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
